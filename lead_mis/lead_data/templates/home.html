@@ -19,8 +19,9 @@
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-M7RD6M9J');</script>
+    })(window,document,'script','dataLayer','GTM-PV744GP4');</script>
     <!-- End Google Tag Manager -->
+
     <style>
         *{
             margin:0;
@@ -228,7 +229,7 @@
 
 <body>
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M7RD6M9J"
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PV744GP4"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div class="circle circle1"></div>
@@ -262,24 +263,24 @@
                     <h2 class="form-title">Send Your Feedback</h2>
 
                     <!-- Change action to your backend -->
-                    <form action="">
-
+                    <form action="" method="post">
+                        {% csrf_token %}
                         <div class="row">
                             <div class="col-md-6 mb-4">
-                                <input type="text" class="form-control" placeholder="Your Name" required>
+                                <input type="text" class="form-control" placeholder="Your Name" required name="name" autofocus>
                             </div>
 
                             <div class="col-md-6 mb-4">
-                                <input type="tel" class="form-control" placeholder="Phone Number" required>
+                                <input type="tel" class="form-control" placeholder="Phone Number" required name="phone">
                             </div>
                         </div>
 
                         <div class="mb-4">
-                            <input type="email" class="form-control" placeholder="Email Address" required>
+                            <input type="email" class="form-control" placeholder="Email Address" required name="email">
                         </div>
 
                         <div class="mb-4">
-                            <textarea class="form-control" rows="6" placeholder="Write your message here..." required></textarea>
+                            <textarea class="form-control" rows="6" placeholder="Write your message here..."  name="message"></textarea>
                         </div>
 
                         <button type="submit" class="submit-btn">

@@ -4,7 +4,7 @@ from django.db import models
 #model for data
 class Data(models.Model):
     name = models.CharField(max_length=50)
-    email = models.EmailField()
+    email = models.CharField(max_length=50)
     phone = models.CharField(max_length=10)
     message = models.TextField()
     created_date = models.DateTimeField(auto_now_add=True)

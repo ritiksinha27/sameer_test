@@ -1,9 +1,19 @@
-from django.shortcuts import render
-
+from django.shortcuts import render,redirect
+from .models import Data
 # Create your views here.
-def home(self):
-    
-    return render(self, 'home.html')
+def home(request):
+    if request.method == 'POST':
+        name=request.POST.get('name')
+        phone=request.POST.get('phone')
+        email=request.POST.get('email')
+        message=request.POST.get('message')
+        if not message:
+            message=" "
+        if name and phone and email :
+            data=Data(name=name,email=email,phone=phone,message=message)
+            data.save()
+            return redirect('thankyou')
+    return render(request,'home.html')
 
-def thankyou(self):
-    return render(self, 'thankyou.html')
+def thankyou(request):
+    return render(request,'thankyou.html')
