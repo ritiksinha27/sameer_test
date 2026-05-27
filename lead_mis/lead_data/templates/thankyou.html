@@ -1,0 +1,183 @@
+<!-- thankyou.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Thank You</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+            background:linear-gradient(135deg,#0f172a,#312e81,#06b6d4);
+            position:relative;
+        }
+
+        .glow{
+            position:absolute;
+            width:300px;
+            height:300px;
+            background:rgba(255,255,255,0.12);
+            border-radius:50%;
+            filter:blur(100px);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .glow1{
+            top:-80px;
+            left:-80px;
+        }
+
+        .glow2{
+            bottom:-100px;
+            right:-100px;
+            animation-delay:2s;
+        }
+
+        @keyframes float{
+            0%,100%{
+                transform:translateY(0);
+            }
+            50%{
+                transform:translateY(20px);
+            }
+        }
+
+        .thankyou-box{
+            width:90%;
+            max-width:750px;
+            text-align:center;
+            padding:70px 40px;
+            border-radius:30px;
+            background:rgba(255,255,255,0.08);
+            backdrop-filter: blur(18px);
+            border:1px solid rgba(255,255,255,0.15);
+            box-shadow:0 20px 50px rgba(0,0,0,0.35);
+            animation: popup 1s ease;
+            z-index:2;
+        }
+
+        @keyframes popup{
+            from{
+                opacity:0;
+                transform:scale(0.8);
+            }
+            to{
+                opacity:1;
+                transform:scale(1);
+            }
+        }
+
+        .checkmark{
+            width:120px;
+            height:120px;
+            border-radius:50%;
+            margin:auto;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#22c55e,#14b8a6);
+            color:white;
+            font-size:60px;
+            margin-bottom:30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse{
+            0%{
+                box-shadow:0 0 0 0 rgba(34,197,94,0.5);
+            }
+            70%{
+                box-shadow:0 0 0 25px rgba(34,197,94,0);
+            }
+            100%{
+                box-shadow:0 0 0 0 rgba(34,197,94,0);
+            }
+        }
+
+        h1{
+            color:white;
+            font-size:3rem;
+            font-weight:700;
+            margin-bottom:20px;
+        }
+
+        p{
+            color:rgba(255,255,255,0.85);
+            font-size:1.1rem;
+            line-height:1.9;
+            margin-bottom:35px;
+        }
+
+        .home-btn{
+            text-decoration:none;
+            padding:14px 32px;
+            border-radius:15px;
+            color:white;
+            font-weight:600;
+            background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+            transition:0.4s ease;
+            display:inline-block;
+        }
+
+        .home-btn:hover{
+            transform:translateY(-3px) scale(1.05);
+            box-shadow:0 12px 30px rgba(6,182,212,0.4);
+        }
+
+        @media(max-width:768px){
+            h1{
+                font-size:2.2rem;
+            }
+
+            .thankyou-box{
+                padding:50px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+
+    <div class="thankyou-box">
+
+        <div class="checkmark">
+            ✓
+        </div>
+
+        <h1>Thank You!</h1>
+
+        <p>
+            We truly appreciate you taking the time to share your valuable feedback with us.
+            Your words inspire us to improve and serve you even better.
+            Have an amazing day ahead ✨
+        </p>
+
+        <a href="{% url 'home' %}" class="home-btn">
+            Back to Feedback
+        </a>
+
+    </div>
+
+</body>
+</html>

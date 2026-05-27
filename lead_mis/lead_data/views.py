@@ -1,0 +1,9 @@
+from django.shortcuts import render
+
+# Create your views here.
+def home(self):
+    
+    return render(self, 'home.html')
+
+def thankyou(self):
+    return render(self, 'thankyou.html')
