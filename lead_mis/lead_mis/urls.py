@@ -22,3 +22,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include(lead_data_urls)),
 ]
+
+#For Static media and files
+from django.views.static import serve
+from django.conf import settings
+urlpatterns += [
+    path('upmedia/<path:path>', serve, {'document_root': settings.MEDIA_ROOT}),
+    path('static/<path:path>', serve, {'document_root': settings.STATIC_ROOT}),
+]
