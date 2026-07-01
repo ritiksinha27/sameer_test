@@ -1,0 +1,44 @@
+services:
+
+  web:
+    build: .
+    env_file:
+      - .env
+    # command: python manage.py runserver 0.0.0.0:8000
+    command: gunicorn lead_mis.wsgi:application --bind 0.0.0.0:8000
+
+    ports:
+      - "8000:8000"
+
+
+    volumes:
+      - .:/app
+
+    depends_on:
+      - redis
+
+
+  redis:
+    image: redis:7
+
+  worker:
+    build: .
+
+    command: celery -A lead_mis worker -l info
+
+    volumes:
+      - .:/app
+
+    depends_on:
+      - redis
+
+  beat:
+    build: .
+
+    command: celery -A lead_mis beat -l info
+
+    volumes:
+      - .:/app
+
+    depends_on:
+      - redis

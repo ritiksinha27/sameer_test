@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lead-data
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lead-data
+  template:
+    metadata:
+      labels:
+        app: lead-data
+    spec:
+      containers:
+        - name: lead-data
+          image: lead_data:v1
+          # imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+      #     volumeMounts:
+      #       - name: lead-data-code
+      #         mountPath: /app
+      # volumes:
+      #   - name: lead-data-code
+      #     hostPath:
+      #       path: /Users/ritiksinha/Django Projects/sameer_test/lead_mis
+      #       type: Directory
